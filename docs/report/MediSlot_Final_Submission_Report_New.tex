@@ -1,0 +1,2039 @@
+% ============================================================
+%  MediSlot – Master's Project Report
+%  Scaler Neovarsity / Woolf
+%  Formatted per submission guidelines
+% ============================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ── Page geometry ───────────────────────────────────────────
+% Guideline 2: 1.25in left/right, 1in top/bottom
+\usepackage[
+  top         = 1.0in,
+  bottom      = 1.0in,
+  left        = 1.25in,
+  right       = 1.25in,
+  headheight  = 15pt
+]{geometry}
+
+% ── Fonts & encoding ────────────────────────────────────────
+% Guideline 3a: Times New Roman → newtxtext is the LaTeX equivalent
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage[final]{microtype}
+
+% ── Line spacing ────────────────────────────────────────────
+% Guideline 4a: Body text 1.5 line spacing
+\usepackage{setspace}
+\onehalfspacing
+
+% ── Paragraph style ─────────────────────────────────────────
+% Guideline 3c / 5d: Fully justified body text
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+
+% ── Widow/orphan control ────────────────────────────────────
+\widowpenalty=10000
+\clubpenalty=10000
+
+% ── Tables ──────────────────────────────────────────────────
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{ragged2e}
+
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{6pt}
+
+% Guideline 4b: Single line spacing inside tables/lists
+\AtBeginEnvironment{longtable}{%
+  \singlespacing\small\setlength{\tabcolsep}{5pt}%
+}
+\AtBeginEnvironment{tabularx}{\singlespacing}
+\AtBeginEnvironment{tabular}{\singlespacing}
+
+% ── Graphics ────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+\captionsetup{
+  font            = small,
+  labelfont       = bf,         % Guideline 6: titles in bold
+  justification   = justified,
+  singlelinecheck = false,
+  skip            = 6pt
+}
+
+% ── Colours & hyperlinks ────────────────────────────────────
+% Guideline 3b: Black coloured text
+\usepackage{xcolor}
+\color{black}
+\usepackage[
+  hidelinks,
+  bookmarksnumbered = true,
+  unicode           = true,
+  pdftitle          = {{MediSlot: Smart Healthcare Appointment, Queue, and Waitlist Management Backend}},
+  pdfauthor         = {{Devesh Kumar Jaiswal}}
+]{hyperref}
+\pdfstringdefDisableCommands{%
+  \def\texttt#1{#1}%
+  \def\bfseries{}%
+  \def\itshape{}%
+  \let\leavevmode@ifvmode\relax%  % suppress the kern warning
+}
+
+% ── Code / verbatim ─────────────────────────────────────────
+\usepackage{listings}
+\usepackage{fancyvrb}
+\lstset{
+  basicstyle        = \ttfamily\small,
+  breaklines        = true,
+  breakatwhitespace = false,
+  frame             = single,
+  framesep          = 4pt,
+  xleftmargin       = 12pt,
+  xrightmargin      = 4pt,
+  showstringspaces  = false,
+  tabsize           = 2
+}
+
+% ── Header / footer ─────────────────────────────────────────
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\itshape MediSlot: Healthcare Appointment Management}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+% ── Chapter / section titles ────────────────────────────────
+% Guideline 3b: 14pt headings, bold
+% Guideline 5b: Chapter heading centred
+% Guideline 5c: Subheadings left-aligned
+\usepackage{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\fontsize{14}{17}\bfseries\centering}  % 14pt, bold, centred
+  {\chaptertitlename\ \thechapter}
+  {10pt}
+  {\fontsize{14}{17}\bfseries}
+\titlespacing*{\chapter}{0pt}{20pt}{30pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\bfseries\raggedright}  % 14pt, bold, left
+  {\thesection}
+  {1em}{}
+\titlespacing*{\section}{0pt}{18pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\bfseries\raggedright}  % slightly smaller, bold, left
+  {\thesubsection}
+  {1em}{}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\bfseries\raggedright}  % 12pt, bold, left
+  {\thesubsubsection}
+  {1em}{}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% ── Table / Figure numbering: Chapter.Number format ─────────
+% Guideline 7: e.g. Table 2.02 = chapter 2, 2nd table
+\usepackage{chngcntr}
+\counterwithin{table}{chapter}
+\counterwithin{figure}{chapter}
+\renewcommand{\thetable}{\thechapter.\arabic{table}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+
+% ── Lists ────────────────────────────────────────────────────
+% Guideline 4b: Single spacing in lists
+\usepackage{enumitem}
+\setlist[itemize]{noitemsep, topsep=4pt, leftmargin=*, itemsep=0pt}
+\setlist[enumerate]{noitemsep, topsep=4pt, leftmargin=*, itemsep=0pt}
+% Apply single spacing inside list environments
+\setlist{before=\singlespacing, after=\onehalfspacing}
+
+% ── Bibliography spacing ────────────────────────────────────
+% Guideline 4b: Single line spacing for bibliography
+\usepackage{etoolbox}
+\apptocmd{\thebibliography}{\singlespacing}{}{}
+
+% ── Utility ─────────────────────────────────────────────────
+\usepackage{emptypage}
+
+% ============================================================
+%  DOCUMENT BEGIN
+% ============================================================
+\begin{document}
+
+% ── Title page ──────────────────────────────────────────────
+\begin{titlepage}
+  \thispagestyle{empty}
+  \setstretch{1.0}
+  \setlength{\parskip}{0pt}
+  \setlength{\parindent}{0pt}
+
+  \begin{center}
+
+    \vspace*{0.3cm}
+    \includegraphics[width=0.32\textwidth]{figures/woolf.png}
+
+    \vspace{0.6cm}
+    {\LARGE\bfseries Applied Software Project Report\par}
+
+    \vspace{0.5cm}
+    {\Large\bfseries
+      MediSlot: Smart Healthcare Appointment,\\[4pt]
+      Queue, and Waitlist Management Backend
+    \par}
+
+    \vspace{0.8cm}
+    {\normalsize By\par}
+    \vspace{0.25cm}
+    {\large\bfseries Devesh Kumar Jaiswal\par}
+
+    \vspace{0.8cm}
+    {\small\itshape
+      A Master's Project Report submitted to Scaler Neovarsity -- Woolf\\
+      in partial fulfilment of the requirements for the degree of\\[4pt]
+      \textbf{Master of Science in Computer Science}
+    \par}
+
+    \vspace{0.8cm}
+    {\large May, 2026\par}
+
+    \vspace{0.8cm}
+    \includegraphics[width=0.32\textwidth]{figures/scaler.png}
+
+    \vspace{0.9cm}
+
+    \begin{flushleft}
+      \renewcommand{\arraystretch}{1.6}
+      \begin{tabular}{@{}ll}
+        \textbf{Scaler Mentee Email\,:\!}  & jkumar@student.nitw.ac.in \\
+        \textbf{Thesis Supervisor\,:\!}    & Naman Bhalla \\
+        \textbf{Date of Submission\,:\!}   & 11 May 2026 \\
+      \end{tabular}
+    \end{flushleft}
+
+    \vfill
+    {\footnotesize\color{gray}
+      \copyright\ The project report of Devesh Kumar Jaiswal is approved,
+      and it is acceptable in quality and form for electronic publication.
+    \par}
+
+  \end{center}
+\end{titlepage}
+
+% ── Certification ───────────────────────────────────────────
+\chapter*{Certification}
+\addcontentsline{toc}{chapter}{Certification}
+
+I confirm that I have overseen and reviewed this applied project and, in my
+judgment, it adheres to the appropriate standards of academic presentation. I
+believe it satisfactorily meets the criteria, in terms of both quality and
+breadth, to serve as an applied project report for the attainment of the degree
+of Master of Science in Computer Science.
+
+\vspace{2cm}
+\noindent
+Naman Bhalla\\[4pt]
+\rule{6cm}{0.5pt}\\[2pt]
+Project Guide / Supervisor
+
+% ── Declaration ─────────────────────────────────────────────
+\chapter*{Declaration}
+\addcontentsline{toc}{chapter}{Declaration}
+
+I confirm that this project report, submitted to fulfil the requirements for the
+Master of Science in Computer Science degree, completed by me from 24/06/2024 to
+29/12/2025, is the result of my own individual endeavour. The project has been
+made under the guidance of my supervisor with proper acknowledgement and without
+plagiarism. Any contributions from external sources or individuals, including the
+use of AI tools, are appropriately acknowledged through citation.
+
+\vspace{2.5cm}
+\noindent
+\textbf{Devesh Kumar Jaiswal}
+
+\vspace{1cm}
+\noindent
+\includegraphics[width=0.22\textwidth]{figures/signature.jpg}
+\hfill
+Date: 11 May 2026
+
+% ── Acknowledgement ─────────────────────────────────────────
+\chapter*{Acknowledgement}
+\addcontentsline{toc}{chapter}{Acknowledgement}
+
+I would like to express my sincere gratitude to Scaler Neovarsity, Woolf, my
+instructors, mentors, and project supervisor for their guidance throughout the
+programme. I am also thankful to my family and peers for their support and
+encouragement during the development of this applied backend project.
+
+% ── Front-matter page numbering ─────────────────────────────
+\cleardoublepage
+\pagenumbering{roman}
+\setcounter{page}{1}
+
+% ── Table of Contents ───────────────────────────────────────
+\tableofcontents
+\clearpage
+
+% ── List of Tables ──────────────────────────────────────────
+\chapter*{List of Tables}
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{L{0.14\textwidth} L{0.60\textwidth} C{0.12\textwidth}}
+  \toprule
+  \textbf{Table No.} & \textbf{Title} & \textbf{Page} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Table No.} & \textbf{Title} & \textbf{Page} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  2.1  & User Roles Details                            & 3  \\
+  3.1  & Functional Requirements Details               & 6  \\
+  3.2  & Non-Functional Requirements Details           & 7 \\
+  3.3  & Use Cases Details                             & 8 \\
+  3.4  & Detailed User Stories Details                 & 9 \\
+  3.5  & Permission Requirements Details               & 10  \\
+  4.1  & Main Classes and Responsibilities Details     & 13  \\
+  5.1  & \texttt{accounts\_user} Details               & 15  \\
+  5.2  & \texttt{doctors\_department} Details          & 15  \\
+  5.3  & \texttt{doctors\_doctorprofile} Details       & 16  \\
+  5.4  & \texttt{appointments\_doctorschedule} Details & 17  \\
+  5.5  & \texttt{appointments\_appointmentslot} Details & 18 \\
+  5.6  & \texttt{appointments\_appointmentqueuecounter} Details & 18 \\
+  5.7  & \texttt{appointments\_appointment} Details    & 19  \\
+  5.8  & \texttt{appointments\_waitlistentry} Details  & 20  \\
+  5.9  & Cardinality of Relations Details              & 21  \\
+  6.1  & Backend Components Involved Details           & 25  \\
+  6.2  & MVC / MTV Mapping Details                     & 26  \\
+  6.3  & Queue Token Generation Details                & 27  \\
+  6.4  & Error Handling Details                        & 27  \\
+  6.5  & Report Metric Details                         & 28  \\
+  6.6  & Failure Modes Covered Details                 & 30  \\
+  6.7  & GET /api/doctors/ Details                     & 33  \\
+  6.8  & GET /api/appointments/slots/ Details          & 34  \\
+  6.9  & GET /api/analytics/summary/ Details           & 36  \\
+  8.1  & Technology Usage Matrix Details               & 43  \\
+\end{longtable}
+\end{center}
+
+% ── List of Figures ─────────────────────────────────────────
+\chapter*{List of Figures}
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{longtable}{L{0.14\textwidth} L{0.60\textwidth} C{0.12\textwidth}}
+  \toprule
+  \textbf{Figure No.} & \textbf{Title} & \textbf{Page} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Figure No.} & \textbf{Title} & \textbf{Page} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  2.1 & System Context and Project Development Flow    & 2  \\
+  3.1 & Use Case Diagram for MediSlot                  & 5  \\
+  4.1 & Class Diagram for Core Backend Entities        & 12  \\
+  5.1 & Database Relationship Diagram                  & 14  \\
+  6.1 & Concurrency-Safe Appointment Booking Flow      & 24  \\
+  7.1 & AWS Deployment Flow                            & 38  \\
+\end{longtable}
+\end{center}
+
+% ── Switch to Arabic numbering for main matter ───────────────
+\cleardoublepage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+% ============================================================
+%  CHAPTER 1 – Abstract
+% ============================================================
+\chapter{Abstract}
+
+MediSlot is a backend API for appointment scheduling at clinics and hospitals. Patients can search for doctors, book consultation slots, get queue tokens, and join a waitlist if their preferred slot is already taken. Clinic admins and doctors get their own set of tools — managing departments, doctor profiles, schedules, slot generation, cancellations, and usage analytics.
+
+The system runs on Python Django, Django REST Framework, and MySQL, structured across separate apps for authentication, doctor management, scheduling, analytics, and shared utilities. Token authentication covers all protected endpoints. MySQL holds the full data model: users, departments, doctor profiles, recurring schedules, generated slots, appointments, queue counters, waitlist entries, and analytics records.
+
+The trickiest part to get right was concurrent booking. When two patients try to book the same slot at the same moment, most systems quietly break. MediSlot handles this with database transactions and row-level locking — no double bookings slip through. Queue tokens use a doctor/date-specific counter that gets locked during generation, so token numbers stay unique even under simultaneous requests.
+
+The project also covers waitlist promotion when appointments are cancelled, slot blocking for both doctors and admins, analytics endpoints, local MySQL setup with seed data, Docker deployment, and AWS deployment documentation. It's a backend-focused build that tackles problems clinical scheduling actually runs into day to day.
+
+% ============================================================
+%  CHAPTER 2 – Project Description
+% ============================================================
+\chapter{Project Description}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/system_context.png}
+  \caption{System Context and Project Development Flow}
+  \label{fig:system-context}
+\end{figure}
+
+\section{Problem Statement}
+
+Hospitals and clinics still handle appointment scheduling through phone calls, paper registers, or software tools that don't talk to each other. The result is predictable: duplicate bookings, queue ordering that nobody can explain, cancellations that never get filled, and no real picture of how doctors' time is actually being used. A structured backend fixes this — one system managing appointments consistently, with APIs ready for whatever web or mobile client comes next.
+
+\section{Project Objective}
+
+The objective of MediSlot is to build a backend-only appointment scheduling
+system that supports:
+
+\begin{itemize}
+  \item Secure user authentication
+  \item Role-based access for patients, doctors, and administrators
+  \item Doctor and department management
+  \item Recurring doctor schedules
+  \item Generated appointment slots
+  \item Concurrency-safe appointment booking
+  \item Queue token generation
+  \item Waitlist management
+  \item Cancellation and automatic waitlist promotion
+  \item Administrator and doctor analytics
+  \item MySQL persistence
+  \item Deployment-ready configuration
+\end{itemize}
+
+\section{Scope}
+
+The current implementation focuses on backend APIs. It does not include a
+frontend user interface. The APIs can be tested using Postman, curl or Django
+automated tests. The backend is designed to be integrated with a frontend
+application in future work.
+
+\section{User Roles}
+
+\begin{table}[H]
+\caption{User Roles Details}
+\label{tab:user-roles}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.22\textwidth} Y @{}}
+  \toprule
+  \textbf{Role} & \textbf{Capabilities} \\
+  \midrule
+  Patient
+    & Register, log in, view doctors, search slots, book appointments,
+      cancel appointments, join waitlist. \\
+  Doctor
+    & Manage own schedule, generate slots, block/unblock own slots,
+      view own appointments, view own analytics. \\
+  Admin
+    & Manage departments, doctor profiles, schedules, slots, all
+      appointments, waitlists, and analytics. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Business Context and Motivation}
+
+Appointment booking is harder to get right than it looks. The object being booked is scarce, time-bound, and visible to multiple users at once — a doctor slot isn't like a blog post that anyone can read at the same time. Once a patient books a 10:00 AM consultation, that window is gone. In physical clinics this problem stays hidden behind reception staff, phone calls, paper registers, and hand-written queue tokens. That works at small scale. It falls apart when patients book remotely, doctors run different schedules, cancellations come in constantly, and someone upstairs wants a utilisation report.
+
+MediSlot is built as the backend foundation for this exact workflow. It's not a generic CRUD application — the actual value is in how several business rules coordinate together: a doctor belongs to a department, declares recurring availability, gets concrete slots generated for real calendar dates, patients book only what's open, queue numbers come out in the right order, and waitlisted patients move up when a confirmed appointment is cancelled. That chain of logic is what makes this project backend-heavy and worth writing about — the important work lives in models, services, transactions, permissions, and database constraints, not in UI styling.
+
+The scope is intentionally API-only. Keeping the backend separate from any frontend means the business logic stays focused and durable, and it means multiple clients can use the same system without stepping on each other. A patient mobile app, a doctor dashboard, an admin portal, and a reception counter could all hit the same REST endpoints. It also makes testing cleaner — every workflow can be validated through automated tests, Postman, or curl without touching the domain layer.
+
+\section{Project Boundary}
+
+The project covers authentication, role management, doctors, departments, schedules, slots, booking, waitlist, analytics, seed data, MySQL persistence, and deployment. It deliberately leaves out payment collection, prescription generation, medical record storage, and live notifications. Those are reasonable next steps, but adding them to the first version would blur the core backend problem. The current scope is enough to demonstrate database design, permissions, transactions, API design, and reporting — without becoming unmanageable.
+
+The system doesn't store clinical diagnosis details. The symptoms field is lightweight and optional, keeping the focus on scheduling rather than medical records. A real production system would need significantly more — privacy controls, audit logging, consent management, data retention policies, and regulatory compliance — but that's outside what this project is trying to solve.
+
+\section{Request Lifecycle}
+
+Every protected request takes the same route through the backend. A DRF token comes in with the request, middleware figures out who's asking, and the view handles permissions before passing things off to a serializer. Multi-step operations go through a service layer. The ORM writes to MySQL in transactions where it matters, and the client gets back a clean JSON response. Splitting things up this way keeps business logic from bleeding into views and becoming impossible to track down later.
+
+Booking an appointment is a good example of this. The serializer validates the shape of the incoming request — that's it. The service function owns everything else: the transaction, row locks, queue counter increment, appointment creation, and slot status update. Keeping that logic in one place makes it easier to reason about and easier to test.
+
+% ============================================================
+%  CHAPTER 3 – Requirement Gathering
+% ============================================================
+\chapter{Requirement Gathering}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/use_case_diagram.png}
+  \caption{Use Case Diagram for MediSlot}
+  \label{fig:use-case}
+\end{figure}
+
+\section{Functional Requirements}
+
+\begin{table}[H]
+\caption{Functional Requirements Details}
+\label{tab:func-req}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.18\textwidth} Y @{}}
+  \toprule
+  \textbf{Req.\ ID} & \textbf{Requirement} \\
+  \midrule
+  FR-01 & Users can register and log in using token authentication. \\
+  FR-02 & System supports patient, doctor, and admin roles. \\
+  FR-03 & Admin can create and manage departments. \\
+  FR-04 & Admin can create doctor profiles for users. \\
+  FR-05 & Doctors/admins can create recurring availability schedules. \\
+  FR-06 & Doctors/admins can generate appointment slots from schedules. \\
+  FR-07 & Patients can search doctors and available slots. \\
+  FR-08 & Patients can book available slots. \\
+  FR-09 & System prevents duplicate booking of the same slot. \\
+  FR-10 & System generates queue tokens per doctor per day. \\
+  FR-11 & Patients can cancel scheduled appointments. \\
+  FR-12 & Patients can join a waitlist for booked slots. \\
+  FR-13 & System promotes waitlisted patients after cancellation. \\
+  FR-14 & Admins and doctors can view analytics. \\
+  FR-15 & Demo data can be seeded for local testing. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Non-Functional Requirements}
+
+\begin{table}[H]
+\caption{Non-Functional Requirements Details}
+\label{tab:nfunc-req}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.18\textwidth} Y @{}}
+  \toprule
+  \textbf{Req.\ ID} & \textbf{Requirement} \\
+  \midrule
+  NFR-01 & APIs must be protected using token authentication. \\
+  NFR-02 & Role-based permissions must restrict sensitive operations. \\
+  NFR-03 & Booking must be transaction-safe. \\
+  NFR-04 & Slot search should use indexed database fields. \\
+  NFR-05 & Project must run with MySQL. \\
+  NFR-06 & Project must include automated tests. \\
+  NFR-07 & Deployment configuration must separate development and production settings. \\
+  NFR-08 & The system should expose a health-check endpoint. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Use Cases}
+
+\begin{table}[H]
+\caption{Use Cases Details}
+\label{tab:use-cases}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.23\textwidth} L{0.20\textwidth} Y @{}}
+  \toprule
+  \textbf{Use Case} & \textbf{Actor} & \textbf{Description} \\
+  \midrule
+  Register / Login         & Patient, Doctor, Admin & User authenticates and receives a token. \\
+  Create Department        & Admin                  & Admin creates a medical department. \\
+  Create Doctor Profile    & Admin                  & Admin links a doctor profile to a user. \\
+  Create Schedule          & Doctor / Admin         & Availability window is created. \\
+  Generate Slots           & Doctor / Admin         & Concrete slots are generated. \\
+  Search Slots             & Patient                & Patient searches open slots. \\
+  Book Appointment         & Patient                & Patient books an available slot. \\
+  Join Waitlist            & Patient                & Patient joins a booked-slot waitlist. \\
+  Cancel Appointment       & Patient                & Patient cancels own appointment. \\
+  Auto-Promote Waitlist    & System                 & Waiting patient is promoted automatically. \\
+  View Analytics           & Doctor / Admin         & Metrics are returned. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Requirement Analysis Method}
+
+The requirements came from mapping out how a mid-sized clinic actually runs day to day. There are four actors: patients, doctors, administrators, and the system itself. Patients need to find doctors and book slots. Doctors need control over their own availability. Administrators need to manage master data and see what's happening across all doctors. The system gets its own actor because waitlist promotion is automatic — it fires on cancellation without anyone manually stepping in to assign the next patient.
+
+The requirements also split into functional and non-functional. Functional requirements cover what the backend does. Non-functional requirements cover how reliably it does it. The one that matters most here is transactional correctness. Without it, booking looks fine in normal testing and quietly breaks the moment two requests hit the same slot at the same time.
+
+\section{Detailed User Stories}
+
+\begin{longtable}{@{} L{0.10\textwidth} L{0.12\textwidth} L{0.38\textwidth} L{0.30\textwidth} @{}}
+  \caption{Detailed User Stories Details}
+  \label{tab:user-stories} \\
+  \toprule
+  \textbf{Story ID} & \textbf{Actor} & \textbf{Story} & \textbf{Acceptance Criteria} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Story ID} & \textbf{Actor} & \textbf{Story} & \textbf{Acceptance Criteria} \\
+  \midrule
+  \endhead
+  \midrule
+  \multicolumn{4}{r}{\small\itshape Continued on next page\ldots}\\
+  \endfoot
+  \bottomrule
+  \endlastfoot
+  US-01 & Patient & As a patient, I want to register and log in so that I can access protected booking APIs. & Registration creates a patient user; login returns a reusable token. \\[4pt]
+  US-02 & Patient & As a patient, I want to search doctors by department or specialisation. & Doctor list supports filters and returns only active profiles. \\[4pt]
+  US-03 & Patient & As a patient, I want to view open slots for a date. & Slot search supports date and availability filters. \\[4pt]
+  US-04 & Patient & As a patient, I want to book an available slot. & Appointment is created, slot becomes booked, and a queue token is returned. \\[4pt]
+  US-05 & Patient & As a patient, I want to join the waitlist for a booked slot. & Waitlist entry is created only when the slot is booked. \\[4pt]
+  US-06 & Patient & As a patient, I want to cancel my appointment. & Appointment status changes to cancelled, and the slot is released or promoted. \\[4pt]
+  US-07 & Doctor  & As a doctor, I want to create schedules for my own profile. & Doctor can create schedules only for their own doctor profile. \\[4pt]
+  US-08 & Doctor  & As a doctor, I want to block unavailable slots. & Slot cannot be booked while blocked. \\[4pt]
+  US-09 & Admin   & As an admin, I want to create departments and doctor profiles. & Admin endpoints allow master-data creation. \\[4pt]
+  US-10 & Admin   & As an admin, I want utilisation analytics. & Analytics return appointment, slot, cancellation, and waitlist metrics. \\
+\end{longtable}
+
+\section{Permission Requirements}
+
+Role separation is built into the backend from the ground up. Patients can book appointments — that's the extent of it. Doctors manage their own schedules and view their own analytics, but can't touch another doctor's data. Admins have full access to operational data across the board. Keeping roles this tight prevents privilege creep and makes the API safer to expose when a frontend eventually connects to it.
+
+\begin{longtable}{@{} L{0.40\textwidth} C{0.13\textwidth} L{0.20\textwidth} C{0.12\textwidth} @{}}
+  \caption{Permission Requirements Details}
+  \label{tab:permissions} \\
+  \toprule
+  \textbf{Operation} & \textbf{Patient} & \textbf{Doctor} & \textbf{Admin} \\
+  \midrule
+  \endfirsthead
+  \toprule
+  \textbf{Operation} & \textbf{Patient} & \textbf{Doctor} & \textbf{Admin} \\
+  \midrule
+  \endhead
+  \bottomrule
+  \endfoot
+  Register / login               & Yes & Yes              & Yes \\
+  View departments               & Yes & Yes              & Yes \\
+  Create departments             & No  & No               & Yes \\
+  View doctors                   & Yes & Yes              & Yes \\
+  Create doctor profile          & No  & No               & Yes \\
+  Create own schedule            & No  & Yes              & Yes \\
+  Generate slots                 & No  & Own profile only & Yes \\
+  Book appointment               & Yes & No               & No  \\
+  Cancel own appointment         & Yes & Own related      & Yes \\
+  Join waitlist                  & Yes & No               & No  \\
+  View analytics                 & No  & Own profile only & Yes \\
+\end{longtable}
+
+\section{Business Rules}
+
+The following rules control the correctness of the appointment domain. A slot can be \texttt{AVAILABLE}, \texttt{BOOKED}, or \texttt{BLOCKED}. Patients can book only \texttt{AVAILABLE} slots. Patients can join a waitlist only for \texttt{BOOKED} slots. \texttt{BLOCKED} slots accept neither — the clinic has pulled that time from service entirely. 
+
+A patient cannot have two appointments at the time for the same window. Each doctor has their queue tokens for each date and these tokens are unique. When an appointment is cancelled it stays in the database so we can look at history and analytics. If someone cancels an appointment and a slot becomes available. There are people waiting, the first person on the waitlist gets the slot before anyone else can book it.
+
+All of these rules are enforced by the backend, not the client. The frontend can hide buttons. Show warnings to the patient but the API is what really matters. The API does not care who is using it. It could be a program like Postman, a script, an app or something that has not been made yet. The API has the rules for everything and that is what is important. The API is the word and it makes sure that all the rules for the slots are followed, including the rules, for \texttt{AVAILABLE}, \texttt{BOOKED}, or \texttt{BLOCKED} slots.
+
+\section{Non-Functional Detail}
+
+Security runs on token authentication and role-based permissions. Reliability comes from database constraints, transactions, and automated tests. The modular Django app structure and service layer keep the codebase maintainable. Indexes on common lookup fields — doctor, date, status, patient, appointment status — keep queries from slowing down as data grows. Deployment is handled through environment variables, production settings, Docker, and AWS documentation.
+
+% ============================================================
+%  CHAPTER 4 – Class Diagrams
+% ============================================================
+\chapter{Class Diagrams}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/class_diagram.png}
+  \caption{Class Diagram for Core Backend Entities}
+  \label{fig:class-diagram}
+\end{figure}
+
+\section{Low-Level Design Overview}
+
+The class design follows the same Django app boundaries used in the implementation. The \texttt{accounts} app owns the custom User model and role information. The \texttt{doctors} app owns \texttt{Department} and \texttt{DoctorProfile}. The \texttt{appointments} app owns the time-based domain objects: \texttt{DoctorSchedule}, \texttt{AppointmentSlot}, \texttt{AppointmentQueueCounter}, \texttt{Appointment}, and \texttt{WaitlistEntry}. The \texttt{analytics} app doesn't introduce its own persisted model — the report metrics are calculated directly from the transactional appointment, slot, and waitlist tables.
+
+Recurring availability and concrete bookable slots are kept separate on purpose. A \texttt{DoctorSchedule} is a rule — something like ``Monday 09:00--12:00''. An \texttt{AppointmentSlot} is an actual date and time generated from that rule. Splitting them this way gives the system a clean audit trail, lets individual slots get blocked without touching the schedule, makes date-based searches straightforward, and means booking can lock a single slot row without affecting anything else.
+
+\section{Main Classes and Responsibilities}
+
+\begin{table}[H]
+\caption{Main Classes and Responsibilities Details}
+\label{tab:classes}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.28\textwidth} L{0.18\textwidth} Y @{}}
+  \toprule
+  \textbf{Class} & \textbf{App} & \textbf{Responsibility} \\
+  \midrule
+  \texttt{User}                     & accounts     & Stores authentication data, role, email, and phone number. \\
+  \texttt{Department}               & doctors      & Groups doctors by medical department. \\
+  \texttt{DoctorProfile}            & doctors      & Stores doctor-specific business information. \\
+  \texttt{DoctorSchedule}           & appointments & Stores recurring availability windows. \\
+  \texttt{AppointmentSlot}          & appointments & Stores concrete bookable time slots. \\
+  \texttt{AppointmentQueueCounter}  & appointments & Generates safe queue tokens per doctor/date. \\
+  \texttt{Appointment}              & appointments & Stores confirmed booking records. \\
+  \texttt{WaitlistEntry}            & appointments & Stores patients waiting for booked slots. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Relationship Notes}
+
+\texttt{User} and \texttt{DoctorProfile} share a one-to-one relationship because a doctor is also an authenticated user. \texttt{Department} and \texttt{DoctorProfile} are one-to-many — one department, multiple doctors. A \texttt{DoctorProfile} owns schedules, slots, appointments, queue counters, and waitlist entries. Patient users own their appointments and waitlist entries. When a waitlisted patient gets promoted, the resulting \texttt{Appointment} is linked back to their \texttt{WaitlistEntry}.
+
+% ============================================================
+%  CHAPTER 5 – Database Schema Design
+% ============================================================
+\chapter{Database Schema Design}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/database_relationships.png}
+  \caption{Database Relationship Diagram}
+  \label{fig:db-schema}
+\end{figure}
+
+This chapter describes the database schema used by the MediSlot backend. The
+project uses MySQL as the primary database and Django ORM migrations to create
+and evolve tables.
+
+\section{Main Tables}
+
+\subsection{\texttt{accounts\_user}}
+
+\textbf{Purpose:} Stores users for all roles in the system.
+
+\begin{table}[H]
+\caption{\texttt{accounts\_user} Details}
+\label{tab:accounts-user}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.30\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}           & Primary key. \\
+  \texttt{username}     & Unique username. \\
+  \texttt{email}        & Unique email address. \\
+  \texttt{password}     & Hashed password. \\
+  \texttt{first\_name}  & User first name. \\
+  \texttt{last\_name}   & User last name. \\
+  \texttt{role}         & \texttt{PATIENT}, \texttt{DOCTOR}, or \texttt{ADMIN}. \\
+  \texttt{phone\_number}& Optional phone number. \\
+  \texttt{is\_staff}    & Django admin access flag. \\
+  \texttt{is\_superuser}& Django superuser flag. \\
+  \texttt{is\_active}   & Active account flag. \\
+  \texttt{date\_joined} & Registration timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Primary Key:} \texttt{id}\quad
+\textbf{Constraints:} Unique \texttt{username}; unique \texttt{email}.
+
+\subsection{\texttt{doctors\_department}}
+
+\textbf{Purpose:} Stores medical departments such as Cardiology, ENT, and Paediatrics.
+
+\begin{table}[H]
+\caption{\texttt{doctors\_department} Details}
+\label{tab:doctors-dept}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.30\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}           & Primary key. \\
+  \texttt{name}         & Unique department name. \\
+  \texttt{description}  & Department description. \\
+  \texttt{is\_active}   & Active/inactive flag. \\
+  \texttt{created\_at}  & Creation timestamp. \\
+  \texttt{updated\_at}  & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Primary Key:} \texttt{id}\quad
+\textbf{Constraints:} Unique \texttt{name}.
+
+\subsection{\texttt{doctors\_doctorprofile}}
+
+\textbf{Purpose:} Stores doctor-specific information linked to a user account.
+
+\begin{table}[H]
+\caption{\texttt{doctors\_doctorprofile} Details}
+\label{tab:doctor-profile}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.37\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                             & Primary key. \\
+  \texttt{user\_id}                       & One-to-one reference to \texttt{accounts\_user}. \\
+  \texttt{department\_id}                 & Foreign key to \texttt{doctors\_department}. \\
+  \texttt{specialization}                 & Doctor specialisation. \\
+  \texttt{license\_number}                & Unique medical licence number. \\
+  \texttt{qualification}                  & Doctor qualification. \\
+  \texttt{experience\_years}              & Years of experience. \\
+  \texttt{consultation\_fee}              & Consultation fee. \\
+  \texttt{average\_consultation\_minutes} & Typical consultation duration. \\
+  \texttt{bio}                            & Doctor profile summary. \\
+  \texttt{is\_accepting\_appointments}    & Whether booking is enabled. \\
+  \texttt{created\_at}                    & Creation timestamp. \\
+  \texttt{updated\_at}                    & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Foreign Keys:}
+\begin{itemize}
+	\item \texttt{user\_id}
+	      $\rightarrow$
+	      \texttt{accounts\_user(id)}
+	\item \texttt{department\_id}
+	      $\rightarrow$
+	      \texttt{doctors\_department(id)}
+\end{itemize}
+\noindent\textbf{Constraints:}
+\begin{itemize}
+	\item Unique \texttt{user\_id}
+	\item Unique \texttt{license\_number}
+\end{itemize}
+\noindent\textbf{Indexes:}
+\begin{itemize}
+	\item
+	      \texttt{(department\_id, is\_accepting\_appointments)}
+	\item \texttt{specialization}
+	\item \texttt{consultation\_fee}
+\end{itemize}
+
+\subsection{\texttt{appointments\_doctorschedule}}
+
+\textbf{Purpose:} Stores recurring weekly availability windows for doctors.
+
+\begin{table}[H]
+\caption{\texttt{appointments\_doctorschedule} Details}
+\label{tab:doctor-schedule}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.37\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                    & Primary key. \\
+  \texttt{doctor\_profile\_id}   & Foreign key to doctor profile. \\
+  \texttt{weekday}               & Integer weekday (Monday~=~0). \\
+  \texttt{start\_time}           & Schedule start time. \\
+  \texttt{end\_time}             & Schedule end time. \\
+  \texttt{slot\_duration\_minutes} & Duration of each generated slot. \\
+  \texttt{buffer\_minutes}       & Gap between generated slots. \\
+  \texttt{valid\_from}           & Date from which schedule is active. \\
+  \texttt{valid\_to}             & Optional end date. \\
+  \texttt{is\_active}            & Active/inactive schedule flag. \\
+  \texttt{created\_at}           & Creation timestamp. \\
+  \texttt{updated\_at}           & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Constraints:}
+\begin{itemize}
+	\item Unique
+	      \texttt{(doctor\_profile\_id, weekday, start\_time, end\_time, valid\_from)}
+	\item
+	      \texttt{end\_time}
+	      must be after
+	      \texttt{start\_time}
+	\item
+	      \texttt{valid\_to}
+	      cannot precede
+	      \texttt{valid\_from}
+\end{itemize}
+\noindent\textbf{Indexes:}
+\begin{itemize}
+	\item
+	      \texttt{(doctor\_profile\_id, weekday, is\_active)}
+	\item
+	      \texttt{(valid\_from, valid\_to)}
+\end{itemize}
+
+\subsection{\texttt{appointments\_appointmentslot}}
+
+\textbf{Purpose:} Stores concrete bookable slots generated from doctor schedules.
+
+\begin{table}[H]
+\caption{\texttt{appointments\_appointmentslot} Details}
+\label{tab:appt-slot}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.30\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                  & Primary key. \\
+  \texttt{doctor\_profile\_id} & Foreign key to doctor profile. \\
+  \texttt{schedule\_id}        & Optional foreign key to source schedule. \\
+  \texttt{slot\_date}          & Slot date. \\
+  \texttt{start\_time}         & Slot start time. \\
+  \texttt{end\_time}           & Slot end time. \\
+  \texttt{status}              & \texttt{AVAILABLE}, \texttt{BOOKED}, or \texttt{BLOCKED}. \\
+  \texttt{created\_at}         & Creation timestamp. \\
+  \texttt{updated\_at}         & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Constraints:}
+Unique \texttt{(doctor\_profile\_id, slot\_date, start\_time, end\_time)}.\\
+\textbf{Indexes:}
+\texttt{(doctor\_profile\_id, slot\_date, status)};
+\texttt{(slot\_date, status)}.
+
+\subsection{\texttt{appointments\_appointmentqueuecounter}}
+
+\textbf{Purpose:} Stores the last generated queue token for each doctor on each date.
+
+\begin{table}[H]
+\caption{\texttt{appointments\_appointmentqueuecounter} Details}
+\label{tab:queue-counter}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.30\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                  & Primary key. \\
+  \texttt{doctor\_profile\_id} & Foreign key to doctor profile. \\
+  \texttt{appointment\_date}   & Appointment date. \\
+  \texttt{last\_token}         & Last issued queue token. \\
+  \texttt{created\_at}         & Creation timestamp. \\
+  \texttt{updated\_at}         & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Constraints:}
+Unique \texttt{(doctor\_profile\_id, appointment\_date)}.\\
+\textbf{Indexes:}
+\texttt{(doctor\_profile\_id, appointment\_date)}.
+
+\subsection{\texttt{appointments\_appointment}}
+
+\textbf{Purpose:} Stores booked appointments.
+
+\begin{table}[H]
+\caption{\texttt{appointments\_appointment} Details}
+\label{tab:appointment}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.35\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                    & Primary key. \\
+  \texttt{appointment\_reference}& Unique public appointment reference. \\
+  \texttt{patient\_id}           & Foreign key to patient user. \\
+  \texttt{doctor\_profile\_id}   & Foreign key to doctor profile. \\
+  \texttt{slot\_id}              & Foreign key to appointment slot. \\
+  \texttt{appointment\_date}     & Appointment date. \\
+  \texttt{queue\_token}          & Queue token for doctor/date. \\
+  \texttt{status}                & \texttt{SCHEDULED}, \texttt{CANCELLED}, \texttt{COMPLETED}, or \texttt{NO\_SHOW}. \\
+  \texttt{symptoms}              & Patient symptoms. \\
+  \texttt{cancellation\_reason}  & Optional cancellation reason. \\
+  \texttt{booked\_at}            & Booking timestamp. \\
+  \texttt{cancelled\_at}         & Optional cancellation timestamp. \\
+  \texttt{created\_at}           & Creation timestamp. \\
+  \texttt{updated\_at}           & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Foreign Keys:}
+\begin{itemize}
+	\item \texttt{patient\_id}
+	      $\rightarrow$
+	      \texttt{accounts\_user(id)}
+	\item \texttt{doctor\_profile\_id}
+	      $\rightarrow$
+	      \texttt{doctors\_doctorprofile(id)}
+	\item \texttt{slot\_id}
+	      $\rightarrow$
+	      \texttt{appointments\_appointmentslot(id)}
+\end{itemize}
+\noindent\textbf{Constraints:}
+\begin{itemize}
+	\item Unique \texttt{appointment\_reference}
+	\item Unique
+	      \texttt{(doctor\_profile\_id, appointment\_date, queue\_token)}
+\end{itemize}
+
+\noindent\textbf{Indexes:}
+
+\begin{itemize}
+
+	\item \texttt{(patient\_id, status)}
+
+	\item
+	      \texttt{(doctor\_profile\_id, appointment\_date, status)}
+
+	\item \texttt{(appointment\_date, queue\_token)}
+
+\end{itemize}
+
+\subsection{\texttt{appointments\_waitlistentry}}
+
+\textbf{Purpose:} Stores patient waitlist entries for already-booked slots.
+
+\begin{table}[H]
+\caption{\texttt{appointments\_waitlistentry} Details}
+\label{tab:waitlist}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.37\textwidth} Y @{}}
+  \toprule
+  \textbf{Column} & \textbf{Description} \\
+  \midrule
+  \texttt{id}                       & Primary key. \\
+  \texttt{patient\_id}              & Foreign key to patient user. \\
+  \texttt{doctor\_profile\_id}      & Foreign key to doctor profile. \\
+  \texttt{slot\_id}                 & Foreign key to appointment slot. \\
+  \texttt{status}                   & \texttt{WAITING}, \texttt{PROMOTED}, \texttt{CANCELLED}, or \texttt{EXPIRED}. \\
+  \texttt{symptoms}                 & Optional patient symptoms. \\
+  \texttt{promoted\_appointment\_id}& Appointment created after promotion. \\
+  \texttt{joined\_at}               & Waitlist join timestamp. \\
+  \texttt{promoted\_at}             & Promotion timestamp. \\
+  \texttt{cancelled\_at}            & Cancellation timestamp. \\
+  \texttt{created\_at}              & Creation timestamp. \\
+  \texttt{updated\_at}              & Last update timestamp. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Foreign Keys:}
+
+\begin{itemize}
+	\item
+	      \texttt{patient\_id}
+	      $\rightarrow$
+	      \texttt{accounts\_user(id)}
+	\item
+	      \texttt{doctor\_profile\_id}
+	      $\rightarrow$
+	      \texttt{doctors\_doctorprofile(id)}
+	\item
+	      \texttt{slot\_id}
+	      $\rightarrow$
+	      \texttt{appointments\_appointmentslot(id)}
+	\item
+	      \texttt{promoted\_appointment\_id}
+	      $\rightarrow$
+	      \texttt{appointments\_appointment(id)}
+\end{itemize}
+\noindent\textbf{Indexes:}
+\begin{itemize}
+	\item
+	      \texttt{(slot\_id, status)}
+	\item
+	      \texttt{(patient\_id, status)}
+	\item
+	      \texttt{(doctor\_profile\_id, status)}
+\end{itemize}
+
+\section{Cardinality of Relations}
+
+\begin{table}[H]
+\caption{Cardinality of Relations Details}
+\label{tab:cardinality}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.45\textwidth} Y @{}}
+  \toprule
+  \textbf{Relationship} & \textbf{Cardinality} \\
+  \midrule
+  User to DoctorProfile                          & 1:0..1 \\
+  Department to DoctorProfile                    & 1:M \\
+  DoctorProfile to DoctorSchedule                & 1:M \\
+  DoctorSchedule to AppointmentSlot              & 1:M \\
+  DoctorProfile to AppointmentSlot               & 1:M \\
+  User (Patient) to Appointment                  & 1:M \\
+  DoctorProfile to Appointment                   & 1:M \\
+  AppointmentSlot to Appointment                 & 1:M (one active scheduled at a time) \\
+  DoctorProfile to AppointmentQueueCounter       & 1:M \\
+  User (Patient) to WaitlistEntry                & 1:M \\
+  AppointmentSlot to WaitlistEntry               & 1:M \\
+  WaitlistEntry to promoted Appointment          & 0..1:1 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Schema Design Rationale}
+
+Schedules and appointment slots are stored separately. A schedule captures recurring availability — something like ``Monday 09:00--12:00'' — while slots are concrete records tied to a specific date and time. This makes it practical to generate slots in advance, search them efficiently, block individual ones, and lock a single row during booking.
+
+The queue counter lives in its own table because token generation is a concurrent operation that needs to be simple and safe. Locking one counter row per doctor/date is cleaner than recalculating the next token from all existing appointments every time a booking comes in. Waitlist entries are also kept separate from appointments — a waiting patient doesn't have a confirmed slot yet. When a cancellation happens, the first waitlist entry gets promoted into a new appointment while the original cancelled record stays put as historical data.
+
+\section{Normalization and Integrity}
+
+The schema is organised around who owns what. User data lives in \texttt{accounts\_user}. Doctor-specific fields go in \texttt{doctors\_doctorprofile} rather than getting mixed into the user table. Departments are stored separately so multiple doctors can belong to the same one without repeating department names. Recurring schedules and generated slots are kept apart because a single schedule can produce many future slots. Appointments and waitlist entries are separate because a waitlisted patient doesn't have a confirmed booking yet.
+
+Foreign keys keep relational integrity intact. A doctor profile can't point to a department or user that doesn't exist. A slot can't reference a missing doctor profile. An appointment can't link to a missing patient, doctor profile, or slot. These constraints matter because several workflows across the backend depend on that connected data being consistent.
+
+\section{Constraint Rationale}
+
+Unique constraints are applied where the domain actually requires them. Email is unique because it's how users log in. Licence number is unique because it identifies a specific doctor. A schedule is unique across doctor, weekday, start time, end time, and valid-from date — this stops duplicate recurring windows from being created by mistake. A slot is unique across doctor, date, start time, and end time so two rows can't represent the same bookable window. Queue tokens are unique per doctor and appointment date so no two patients ever get the same number for the same doctor on the same day.
+
+\section{Index Rationale}
+
+Slot search is the most frequent read operation — patients and staff filter by doctor, date, department, specialisation, availability, and status. Indexes on \texttt{doctor/date/status} and \texttt{date/status} cut down the number of rows MySQL has to scan. Appointment indexes support patient history, doctor calendars, and analytics queries. Waitlist indexes handle finding the first waiting patient for a slot and listing entries by patient or doctor.
+
+Indexes weren't added to every field just to be safe. Each one maps to a specific query pattern, because indexes speed up reads but add overhead to writes. The ones chosen here cover the workflows the system actually runs without making every insert or update heavier than it needs to be.
+
+\section{Transaction Design}
+
+The database pulls double duty — it stores data and enforces consistency. When a booking comes in, the service locks the slot row first, checks whether it's actually free, then locks or creates the queue counter row before handing out the next token. Short locks, one transaction, done. Pushing this into the database rather than application code is a deliberate call — InnoDB handles concurrent writers across separate processes better than anything you'd wire up yourself. So the schema and service layer aren't independent pieces: unique constraints stop bad duplicates, foreign keys keep relationships intact, indexes make queries bearable, and row locks protect the one path where a race condition would actually hurt.
+
+% ============================================================
+%  CHAPTER 6 – Feature Development Process
+% ============================================================
+\chapter{Feature Development Process}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/booking_sequence.png}
+  \caption{Concurrency-Safe Appointment Booking Flow}
+  \label{fig:booking-flow}
+\end{figure}
+
+The hardest part of MediSlot to get right was concurrent booking. Two patients hitting the same slot within milliseconds of each other can't both walk away with a confirmation — and making sure that never happens is trickier than it sounds.
+
+\section{Problem Statement}
+
+A slot is a limited resource — there's exactly one of it. If two patients request the same slot at the same moment, only one appointment can come out the other side. Without locking, both requests read the slot as \texttt{AVAILABLE}, both create appointments, and the clinic ends up with a double booking that nobody catches until the patients show up at the same time.
+
+\section{API Request Payload}
+
+\noindent\textbf{Endpoint:}
+\begin{lstlisting}[language={}]
+POST /api/appointments/bookings/
+Authorization: Token <patient-token>
+\end{lstlisting}
+
+\noindent\textbf{Payload:}
+\begin{lstlisting}[language={}]
+{
+  "slot_id": 1,
+  "symptoms": "Fever and headache"
+}
+\end{lstlisting}
+
+\section{Backend Components Involved}
+\begin{table}[H]
+\caption{Backend Components Involved Details}
+\label{tab:backend-components}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.18\textwidth} L{0.36\textwidth} Y @{}}
+  \toprule
+  \textbf{Layer} & \textbf{Component} & \textbf{Responsibility} \\
+  \midrule
+  URL routing   & \texttt{apps/appointments/urls.py}  & Routes \texttt{/bookings/} requests. \\
+  View layer    & \texttt{AppointmentViewSet.create()} & Validates request and calls service. \\
+  Serialiser    & \texttt{BookAppointmentSerializer}  & Validates \texttt{slot\_id} and symptoms. \\
+  Service layer & \texttt{book\_appointment()}        & Performs transaction-safe booking. \\
+  DB models     & \texttt{AppointmentSlot}, \texttt{Appointment},\newline \texttt{AppointmentQueueCounter} & Store slot, booking, and queue-token data. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Request Flow}
+
+\begin{enumerate}
+  \item Patient sends a \texttt{POST} request with \texttt{slot\_id}.
+  \item DRF token authentication identifies the patient.
+  \item \texttt{BookAppointmentSerializer} verifies that the slot exists.
+  \item \texttt{book\_appointment()} starts a database transaction using \texttt{transaction.atomic}.
+  \item The requested slot is fetched with \texttt{select\_for\_update}.
+  \item The backend verifies the slot is still \texttt{AVAILABLE}.
+  \item The backend checks whether the patient already has an overlapping appointment.
+  \item The doctor's daily queue-counter row is locked or created.
+  \item The queue token is incremented.
+  \item A new \texttt{Appointment} record is created.
+  \item The slot status is changed to \texttt{BOOKED}.
+  \item The transaction commits.
+  \item The API returns the appointment reference and queue token.
+\end{enumerate}
+
+\section{MVC\,/\,MTV Mapping}
+
+Django follows the Model-Template-View pattern. Since this is a backend API, the
+template layer is replaced by JSON serialisers.
+
+\begin{table}[H]
+\caption{MVC / MTV Mapping Details}
+\label{tab:mvc-mtv}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.32\textwidth} Y @{}}
+  \toprule
+  \textbf{Django Layer} & \textbf{MediSlot Implementation} \\
+  \midrule
+  Model          & \texttt{AppointmentSlot}, \texttt{Appointment}, \texttt{AppointmentQueueCounter}. \\
+  View           & \texttt{AppointmentViewSet}. \\
+  Serialiser     & \texttt{BookAppointmentSerializer}, \texttt{AppointmentSerializer}. \\
+  Service        & \texttt{book\_appointment()}. \\
+  URL Controller & DRF router in \texttt{apps/appointments/urls.py}. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Concurrency Control}
+
+The booking service relies on two database mechanisms to keep things safe:
+
+\begin{enumerate}
+  \item \texttt{transaction.atomic()} wraps the entire read-check-write sequence in a single transaction.
+  \item \texttt{select\_for\_update()} locks the slot row until that transaction finishes.
+\end{enumerate}
+
+So if Request~A grabs the lock first, Request~B sits and waits. When Request~A commits and flips the slot to \texttt{BOOKED}, Request~B reads the updated status and gets an error back — no second appointment, no double booking.
+
+\section{Queue Token Generation}
+
+Queue tokens come from the \texttt{AppointmentQueueCounter} table. Each doctor/date pair gets one counter row, and that row is locked with \texttt{select\_for\_update()} before \texttt{last\_token} gets incremented.
+
+\begin{table}[H]
+\caption{Queue Token Generation Details}
+\label{tab:queue-token}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.20\textwidth} L{0.22\textwidth} L{0.22\textwidth} Y @{}}
+  \toprule
+  \textbf{Doctor} & \textbf{Date} & \textbf{\texttt{last\_token} before} & \textbf{New appointment token} \\
+  \midrule
+  Dr.\ Meera & 2026-05-11 & 0 & 1 \\
+  Dr.\ Meera & 2026-05-11 & 1 & 2 \\
+  Dr.\ Meera & 2026-05-11 & 2 & 3 \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+This stops two patients from ending up with the same queue number when they book different slots for the same doctor on the same day.
+
+\section{Error Handling}
+
+\begin{table}[H]
+\caption{Error Handling Details}
+\label{tab:errors}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} Y L{0.34\textwidth} @{}}
+  \toprule
+  \textbf{Case} & \textbf{Response} \\
+  \midrule
+  Slot does not exist                       & 400 Bad Request \\
+  Slot is booked                            & 400 Bad Request \\
+  Slot is blocked                           & 400 Bad Request \\
+  Doctor is not accepting appointments      & 400 Bad Request \\
+  Patient has overlapping appointment       & 400 Bad Request \\
+  Doctor/admin attempts booking as patient  & 400 Bad Request \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Performance Optimisation}
+
+Indexes were added on common slot and appointment lookup fields:
+
+\begin{itemize}
+  \item \texttt{(doctor\_profile, slot\_date, status)} on appointment slots,
+  \item \texttt{(slot\_date, status)} on appointment slots,
+  \item \texttt{(doctor\_profile, appointment\_date, status)} on appointments, and
+  \item \texttt{(patient, status)} on appointments.
+\end{itemize}
+
+These indexes cover the workflows that actually run most often: finding available slots for a doctor on a given date, pulling up a patient's appointments, showing a doctor's daily schedule, and running analytics by doctor and date.
+
+\section{Testing}
+
+Automated tests verify the following scenarios:
+
+\begin{itemize}
+  \item A patient can book an available slot.
+  \item The slot changes to \texttt{BOOKED}.
+  \item Booking the same slot twice fails.
+  \item Queue tokens increment for the same doctor/date.
+  \item Cancellation makes the slot available if nobody is waiting.
+  \item Cancellation promotes the next waitlisted patient if one exists.
+\end{itemize}
+
+\noindent\textbf{Test command:}
+\begin{lstlisting}[language={}]
+python manage.py test apps.accounts apps.doctors apps.appointments apps.analytics apps.core --settings=config.test_settings
+
+\end{lstlisting}
+
+\noindent\textbf{Current result:}
+\begin{lstlisting}[language={}]
+Ran 35 tests
+OK
+\end{lstlisting}
+
+\section{Report Metric}
+
+\begin{table}[H]
+\caption{Report Metric Details}
+\label{tab:metrics}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.30\textwidth} Y Y @{}}
+  \toprule
+  \textbf{Scenario} & \textbf{Without transaction locking} & \textbf{With transaction locking} \\
+  \midrule
+  Two patients book same slot
+    & Possible duplicate appointments.
+    & Only one booking succeeds. \\
+  Queue token generation
+    & Possible duplicate token under race condition.
+    & Unique token per doctor/date. \\
+  Operational reliability
+    & Manual correction may be required.
+    & Backend preserves consistency. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Booking Algorithm in Plain English}
+
+Booking starts with a simple check — is the caller a patient? Doctors and admins can't stumble into this path by accident. From there, the service pulls the requested slot with a row lock. Slot gone? Request dies there. Slot still open? The service checks whether that same patient is already booked somewhere that overlaps. Then the queue counter for that doctor and date gets locked, bumped, and saved. Only after all of that goes through does an \texttt{Appointment} get written and the slot flipped to \texttt{BOOKED}.
+
+What makes this actually work is that the check and the write live inside the same transaction. Without that, the backend confirms a slot is free, another request sneaks in, and the first one writes an appointment off stale data. The row lock cuts that off — the second request waits, the first commits, and when the second one finally reads the slot it sees \texttt{BOOKED} and gets a clean error back. No duplicate. No mystery.
+
+\section{Pseudocode}
+
+\begin{lstlisting}[language={}]
+function book_appointment(patient, slot_id, symptoms):
+    require patient.role == PATIENT
+    begin transaction
+        slot    = select AppointmentSlot where id = slot_id for update
+        require slot.status == AVAILABLE
+        require doctor is accepting appointments
+        require patient has no overlapping scheduled appointment
+        counter = select QueueCounter where doctor/date for update
+        counter.last_token = counter.last_token + 1
+        appointment = insert Appointment(reference, patient, doctor, slot, token)
+        update slot.status = BOOKED
+    commit transaction
+    return appointment
+\end{lstlisting}
+
+\section{Waitlist Promotion Flow}
+
+Waitlist promotion kicks in the moment an appointment is cancelled. The slot gets locked, and the system looks for waiting entries ordered by \texttt{joined\_at} and \texttt{id}. The first valid patient in line gets promoted — the same appointment creation logic runs against the locked slot, the waitlist entry flips to \texttt{PROMOTED}, and gets linked to the new appointment. If nobody is waiting, the slot opens back up as \texttt{AVAILABLE}.
+
+Two things this gets right: the earliest waiting patient always goes first, so there's no jumping the queue. And cancellation with promotion happens in one atomic operation — the slot never briefly appears available to the general public while a waiting patient is being processed.
+
+\section{Failure Modes Covered}
+
+\begin{table}[H]
+\caption{Failure Modes Covered Details}
+\label{tab:failures}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.40\textwidth} Y @{}}
+  \toprule
+  \textbf{Failure Mode} & \textbf{Backend Protection} \\
+  \midrule
+  Two users book the same slot              & Slot row lock and status re-check. \\
+  Two users receive same queue token        & Doctor/date queue counter row lock. \\
+  Patient books overlapping appointments    & Overlap query before appointment creation. \\
+  Patient joins waitlist for available slot & Service rejects because direct booking is possible. \\
+  Patient joins waitlist for blocked slot   & Service rejects because slot is unavailable by policy. \\
+  Doctor accesses another doctor's analytics& Analytics permission check restricts doctor ids. \\
+  Public user creates admin account         & Registration serialiser blocks admin role creation. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Performance Discussion}
+
+Correctness comes before speed here. A booking system that occasionally overbooks is just broken — so row locking is non-negotiable, even if it means requests queue up briefly under load. That wait is intentional. The lock scope is also narrow: one slot row, one queue counter row, a few checks, one write, then commit. No table-wide locks, no collateral damage.
+
+For slot search, indexes do the heavy lifting. A future version could layer Redis caching on top for popular queries — all available cardiology slots for a given date, for example. That's still on the table because slot search and booking are separate. Cached results would still need to verify availability against MySQL before anything gets written.
+
+\section{Testing Strategy for the Feature}
+
+Automated tests cover successful booking, duplicate rejection, queue token sequencing, cancellation, and waitlist promotion. Manual API smoke tests run through the same scenarios from outside the application. Both matter — service-level tests protect the logic, while API tests confirm that authentication, routing, serializers, and responses all hold together end to end.
+
+\section{API Surface Used During Feature Testing}
+
+\noindent\textbf{Base URL for local testing:}
+\begin{lstlisting}[language={}]
+http://127.0.0.1:8000
+\end{lstlisting}
+
+\noindent Protected endpoints use Django REST Framework token authentication:
+\begin{lstlisting}[language={}]
+Authorization: Token <token>
+\end{lstlisting}
+
+\subsection{Health Check -- GET /api/health/}
+
+Purpose: checks whether the API is running. Authentication is not required.
+
+\noindent\textbf{Expected response:}
+\begin{lstlisting}[language={}]
+{
+  "status": "ok",
+  "service": "MediSlot Backend",
+  "message": "API is running"
+}
+\end{lstlisting}
+
+\subsection{Authentication -- POST /api/auth/register/}
+
+Purpose: creates a patient or doctor user account. Public registration cannot
+create admin accounts. Authentication is not required.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "email": "patient@example.com",
+  "password": "StrongPass123",
+  "first_name": "Asha",
+  "last_name": "Mehta",
+  "phone_number": "9999999999"
+}
+\end{lstlisting}
+Success: \texttt{201 Created}.
+
+\subsection{Authentication -- POST /api/auth/login/}
+
+Purpose: logs in using username or email and returns an API token. Authentication
+is not required.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "identifier": "patient.asha@medislot.test",
+  "password": "PatientPass123"
+}
+\end{lstlisting}
+Success: \texttt{200 OK}.
+
+\subsection{Authentication -- POST /api/auth/logout/}
+
+Purpose: deletes the authenticated user's token. Authentication is required.
+Success: \texttt{200 OK}.
+
+\subsection{Authentication -- GET /api/auth/me/}
+
+Purpose: returns the authenticated user's profile. Authentication is required.
+Success: \texttt{200 OK}.
+
+\section{Doctor and Department Management}
+
+\subsection{GET /api/doctors/departments/}
+
+Purpose: lists departments. Authentication is required.
+
+\subsection{POST /api/doctors/departments/}
+
+Purpose: creates a department. Authentication: admin only.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "name": "Cardiology",
+  "description": "Heart care and cardiac consultation department."
+}
+\end{lstlisting}
+
+\subsection{GET /api/doctors/}
+
+Purpose: lists doctors with optional filters. Authentication is required.
+
+\begin{table}[H]
+\caption{GET /api/doctors/ Details}
+\label{tab:get-doctors}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.30\textwidth} Y @{}}
+  \toprule
+  \textbf{Parameter} & \textbf{Purpose} \\
+  \midrule
+  \texttt{department\_id} & Filter by department. \\
+  \texttt{specialization} & Case-insensitive specialisation search. \\
+  \texttt{accepting}      & \texttt{true}/\texttt{false}. \\
+  \texttt{max\_fee}       & Maximum consultation fee. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Example:}
+\begin{lstlisting}[language={}, breaklines=true, breakatwhitespace=false]
+GET /api/doctors/?specialization=cardio&accepting=true&max_fee=1500
+\end{lstlisting}
+
+\subsection{POST /api/doctors/}
+
+Purpose: creates a doctor profile for an existing user. Authentication: admin only.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "user": 2,
+  "department": 1,
+  "specialization": "Cardiologist",
+  "license_number": "CARD-001",
+  "qualification": "DM Cardiology",
+  "experience_years": 10,
+  "consultation_fee": "1200.00",
+  "average_consultation_minutes": 30,
+  "bio": "Senior cardiologist."
+}
+\end{lstlisting}
+
+\section{Schedule and Slot Management}
+
+\subsection{POST /api/appointments/schedules/}
+
+Purpose: creates a weekly doctor availability schedule. Authentication: admin or
+related doctor.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "doctor_profile": 1,
+  "weekday": 0,
+  "start_time": "09:00:00",
+  "end_time": "12:00:00",
+  "slot_duration_minutes": 30,
+  "buffer_minutes": 0,
+  "valid_from": "2026-05-11"
+}
+\end{lstlisting}
+
+\subsection{POST /api/appointments/schedules/\{id\}/generate-slots/}
+
+Purpose: generates concrete appointment slots for a date range. Authentication:
+admin or related doctor.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "start_date": "2026-05-11",
+  "end_date": "2026-05-11"
+}
+\end{lstlisting}
+
+\subsection{GET /api/appointments/slots/}
+
+Purpose: searches generated appointment slots. Authentication is required.
+
+\begin{table}[H]
+\caption{GET /api/appointments/slots/ Details}
+\label{tab:get-slots}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.28\textwidth} Y @{}}
+  \toprule
+  \textbf{Parameter} & \textbf{Purpose} \\
+  \midrule
+  \texttt{doctor\_id}     & Filter by doctor profile. \\
+  \texttt{department\_id} & Filter by department. \\
+  \texttt{specialization} & Filter by specialisation. \\
+  \texttt{date}           & Exact slot date. \\
+  \texttt{start\_date}    & Start date. \\
+  \texttt{end\_date}      & End date. \\
+  \texttt{available}      & \texttt{true}/\texttt{false}. \\
+  \texttt{status}         & \texttt{AVAILABLE}, \texttt{BOOKED}, or \texttt{BLOCKED}. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\noindent\textbf{Example:}
+\begin{lstlisting}[language={}]
+GET /api/appointments/slots/?date=2026-05-11&available=true
+\end{lstlisting}
+
+\subsection{POST /api/appointments/slots/\{id\}/block/}
+
+Purpose: blocks a slot. Authentication: admin or related doctor.
+
+\subsection{POST /api/appointments/slots/\{id\}/unblock/}
+
+Purpose: unblocks a slot. Authentication: admin or related doctor.
+
+\section{Booking}
+
+\subsection{POST /api/appointments/bookings/}
+
+Purpose: books an available appointment slot. Authentication: patient only.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "slot_id": 3,
+  "symptoms": "Fever and headache"
+}
+\end{lstlisting}
+
+\noindent\textbf{Important behaviour:}
+\begin{itemize}
+  \item The slot row is locked during booking.
+  \item If the slot is already booked, the API returns \texttt{400 Bad Request}.
+  \item A queue token is generated for the doctor/date.
+  \item The slot status changes to \texttt{BOOKED}.
+\end{itemize}
+
+\subsection{GET /api/appointments/bookings/}
+
+Purpose: lists appointments visible to the authenticated user. Authentication
+required. Visibility: admin sees all; doctor sees own profile appointments;
+patient sees only own appointments.
+
+\subsection{POST /api/appointments/bookings/\{id\}/cancel/}
+
+Purpose: cancels a scheduled appointment. Authentication: appointment owner,
+related doctor, or admin.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "reason": "Patient unavailable"
+}
+\end{lstlisting}
+
+If a waitlist entry exists for the slot, the next waiting patient is promoted.
+If no waitlist entry exists, the slot becomes \texttt{AVAILABLE}.
+
+\section{Waitlist}
+
+\subsection{POST /api/appointments/waitlist/}
+
+Purpose: joins the waitlist for a booked slot. Authentication: patient only.
+
+\noindent\textbf{Sample request:}
+\begin{lstlisting}[language={}]
+{
+  "slot_id": 1,
+  "symptoms": "Can take this slot if it opens"
+}
+\end{lstlisting}
+
+\noindent\textbf{Rules:}
+\begin{itemize}
+  \item Patients cannot join a waitlist for available slots.
+  \item Patients cannot join a waitlist for blocked slots.
+  \item Duplicate active waitlist entries are rejected.
+\end{itemize}
+
+\subsection{GET /api/appointments/waitlist/}
+
+Purpose: lists waitlist entries visible to the authenticated user. Authentication
+required.
+
+\subsection{POST /api/appointments/waitlist/\{id\}/cancel/}
+
+Purpose: cancels a waiting entry. Authentication: waitlist owner, related doctor,
+or admin.
+
+\section{Analytics}
+
+Analytics are available to admins and doctors. Patients receive \texttt{403 Forbidden}.
+
+\subsection{GET /api/analytics/summary/}
+
+Purpose: returns aggregate appointment, slot, cancellation, and waitlist metrics.
+
+\begin{table}[H]
+\caption{GET /api/analytics/summary/ Details}
+\label{tab:analytics-summary}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.85\textwidth}{@{} L{0.28\textwidth} Y @{}}
+  \toprule
+  \textbf{Parameter} & \textbf{Purpose} \\
+  \midrule
+  \texttt{start\_date} & Start date. \\
+  \texttt{end\_date}   & End date. \\
+  \texttt{doctor\_id}  & Optional doctor profile filter. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{GET /api/analytics/daily-bookings/}
+
+Purpose: returns appointment counts grouped by date.
+
+\subsection{GET /api/analytics/doctor-utilization/}
+
+Purpose: returns per-doctor slot utilisation and cancellation metrics.
+
+\subsection{GET /api/analytics/waitlist/}
+
+Purpose: returns waitlist status and promotion metrics grouped by date.
+
+\section{Testing and Validation Evidence}
+
+\subsection{Automated Test Evidence}
+
+\noindent\textbf{Run:}
+\begin{lstlisting}[language={}]
+python manage.py test apps.accounts apps.doctors apps.appointments \
+       apps.analytics apps.core --settings=config.test_settings
+\end{lstlisting}
+
+\noindent\textbf{Expected result:}
+\begin{lstlisting}[language={}]
+Ran 35 tests
+OK
+\end{lstlisting}
+
+\subsection{Django System Check}
+
+\noindent\textbf{Run:}
+\begin{lstlisting}[language={}]
+python manage.py check
+\end{lstlisting}
+
+\noindent\textbf{Expected result:}
+\begin{lstlisting}[language={}]
+System check identified no issues
+\end{lstlisting}
+
+\subsection{MySQL Table Evidence}
+
+\begin{lstlisting}[language={}]
+$env:MYSQL_PWD='MedislotPass123!'
+mysql -u medislot_user medislot_db -e "SHOW TABLES;"
+\end{lstlisting}
+
+% ============================================================
+%  CHAPTER 7 – Deployment Flow
+% ============================================================
+\chapter{Deployment Flow}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=1\textwidth,keepaspectratio]{figures/deployment_flow.png}
+  \caption{AWS Deployment Flow}
+  \label{fig:deployment}
+\end{figure}
+
+\section{Target Architecture}
+
+\begin{lstlisting}[language={}]
+Client / Postman
+       |
+     HTTPS
+       |
+Application Load Balancer
+       |
+EC2 / Elastic Beanstalk / ECS  (Django + Gunicorn)
+       |
+Amazon RDS MySQL
+\end{lstlisting}
+
+\noindent\textbf{Optional supporting services:}
+\begin{itemize}
+  \item CloudWatch Logs for application logs,
+  \item Secrets Manager or Parameter Store for environment variables,
+  \item S3 or a reverse proxy for static files, and
+  \item ElastiCache Redis if slot-search caching is added later.
+\end{itemize}
+
+\section{Recommended Components}
+
+\begin{itemize}
+  \item \textbf{EC2 or Elastic Beanstalk} -- runs the Django API service.
+  \item \textbf{RDS MySQL} -- stores users, doctors, schedules, slots, bookings,
+        queue counters, waitlist entries, and analytics data.
+  \item \textbf{Application Load Balancer} -- terminates HTTPS and forwards
+        traffic to the application.
+  \item \textbf{Security Groups} -- ALB allows inbound 443; app server allows
+        inbound only from ALB; RDS allows inbound 3306 only from the app server
+        security group.
+  \item \textbf{CloudWatch} -- stores application logs and deployment logs.
+\end{itemize}
+
+\section{Environment Variables}
+
+Use \texttt{.env.production.example} as the base. Important production values:
+
+\begin{lstlisting}[language={}]
+DJANGO_SETTINGS_MODULE=config.production_settings
+DJANGO_SECRET_KEY=<long-random-secret>
+DJANGO_ALLOWED_HOSTS=<api-domain-or-load-balancer-dns>
+DJANGO_CSRF_TRUSTED_ORIGINS=https://<api-domain>
+DB_HOST=<rds-endpoint>
+DB_USER=<rds-user>
+DB_PASSWORD=<rds-password>
+\end{lstlisting}
+
+\noindent Do not commit real production secrets to version control.
+
+\section{Deployment Commands}
+
+\noindent\textbf{Install dependencies:}
+\begin{lstlisting}[language={}]
+pip install -r requirements.txt
+\end{lstlisting}
+
+\noindent\textbf{Run migrations:}
+\begin{lstlisting}[language={}]
+python manage.py migrate --settings=config.production_settings
+\end{lstlisting}
+
+\noindent\textbf{Collect static files:}
+\begin{lstlisting}[language={}]
+python manage.py collectstatic --noinput --settings=config.production_settings
+\end{lstlisting}
+
+\noindent\textbf{Run application server:}
+\begin{lstlisting}[language={}]
+gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 3
+\end{lstlisting}
+
+\section{Docker Option}
+
+\noindent\textbf{Build:}
+\begin{lstlisting}[language={}]
+docker build -t medislot-backend .
+\end{lstlisting}
+
+\noindent\textbf{Run with production environment variables:}
+\begin{lstlisting}[language={}]
+docker run --env-file .env.production -p 8000:8000 medislot-backend
+\end{lstlisting}
+
+\section{Verification}
+
+\noindent\textbf{Health check:}
+\begin{lstlisting}[language={}]
+GET /api/health/
+\end{lstlisting}
+
+\noindent\textbf{Expected:}
+\begin{lstlisting}[language={}]
+{
+  "status": "ok",
+  "service": "MediSlot Backend",
+  "message": "API is running"
+}
+\end{lstlisting}
+
+\section{Deployment Architecture Rationale}
+
+The recommended deployment keeps public traffic, application execution, and database storage on separate layers. The load balancer sits at the front and takes HTTPS traffic. Django runs behind it in its own application security group. The RDS MySQL instance stays private and only accepts connections from the application server security group — the database has no business being reachable from the public internet.
+
+Production settings reflect a different risk posture than development. \texttt{DEBUG} is off, allowed hosts are explicit, secure cookies and SSL redirection are on, and the API renderer is locked to JSON. No secrets in source code — everything sensitive comes in through environment variables or managed secret storage. The same codebase runs across local development, staging, and production without any of that changing.
+
+\section{Deployment Readiness Checklist}
+
+\noindent\textbf{Code Readiness}
+\begin{itemize}
+  \item Run \texttt{python manage.py check}.
+  \item Run the full test suite with \texttt{config.test\_settings}.
+  \item Run \texttt{makemigrations --check --dry-run} to confirm no pending migrations.
+  \item Confirm \texttt{.env} is not committed with real secrets.
+  \item Confirm \texttt{DEBUG=False} in production.
+\end{itemize}
+
+\noindent\textbf{Database}
+\begin{itemize}
+  \item Create production MySQL database.
+  \item Create a least-privilege MySQL user for the application.
+  \item Run \texttt{migrate} with production settings.
+  \item Do not run \texttt{seed\_demo\_data} in production unless demo data is explicitly required.
+\end{itemize}
+
+\noindent\textbf{Security}
+\begin{itemize}
+  \item Use HTTPS.
+  \item Store secrets in environment variables, Parameter Store, or Secrets Manager.
+  \item Restrict RDS access to the application server security group.
+  \item Use strong admin passwords and rotate any exposed demo tokens.
+\end{itemize}
+
+\noindent\textbf{Runtime}
+\begin{itemize}
+  \item Run Django behind Gunicorn.
+  \item Put Gunicorn behind a load balancer or reverse proxy.
+  \item Send logs to CloudWatch or another log system.
+  \item Configure health checks against \texttt{/api/health/}.
+  \item Keep database backups enabled.
+\end{itemize}
+
+% ============================================================
+%  CHAPTER 8 – Technologies Used
+% ============================================================
+\chapter{Technologies Used}
+
+\section{Python}
+
+Python is used as the programming language for backend development. It provides
+strong ecosystem support, readability, and compatibility with Django.
+
+\section{Django}
+
+Django is used as the backend web framework. It provides ORM, migrations,
+authentication support, admin panel, settings management, and testing tools.
+
+\section{Django REST Framework}
+
+Django REST Framework is used to build REST APIs. It provides serialisers,
+viewsets, routers, permissions, authentication classes, and test utilities.
+
+\section{MySQL}
+
+MySQL is used as the primary relational database. It stores users, doctors,
+schedules, slots, appointments, waitlists, and analytics data. InnoDB row-level
+locking supports concurrency-safe booking.
+
+\section{Docker}
+
+Docker files are included to containerise the API and MySQL services for
+deployment or repeatable environment setup.
+
+\section{AWS}
+
+AWS deployment can use EC2 or Elastic Beanstalk for the application server, RDS
+for MySQL, security groups for network access control, and CloudWatch for logs.
+
+\section{Technology Selection Rationale}
+
+Django handles the fundamentals well — ORM, authentication, migrations, testing, settings — which is why it made sense here rather than something lighter. Django REST Framework layers on top without fighting the architecture, and the serializers, viewsets, routers, and permission hooks all slot in where you'd want them for a backend-only API. MySQL came down to two things: relational integrity and InnoDB row-level locking. Both are non-negotiable for booking correctness, not optional extras. Docker and Compose keep the environment consistent so setup doesn't become its own problem. AWS fits because the deployment maps naturally to what it offers — EC2 or managed compute, VPC, security groups, RDS, and enough room to add caching and monitoring when the time comes.
+
+\section{Technology Usage Matrix}
+
+\begin{table}[H]
+\caption{Technology Usage Matrix Details}
+\label{tab:tech-matrix}
+\centering
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{0.92\textwidth}{@{} L{0.22\textwidth} L{0.28\textwidth} Y @{}}
+  \toprule
+  \textbf{Technology} & \textbf{Used For} & \textbf{Real-Life Relevance} \\
+  \midrule
+  Python               & Backend language         & Common in healthcare, automation, APIs, analytics, and cloud services. \\
+  Django               & Web framework and ORM    & Rapid development of secure business applications. \\
+  Django REST Framework& API layer                & Production REST APIs with serialisers and permissions. \\
+  MySQL                & Relational persistence   & Transactional systems such as booking, billing, and healthcare records. \\
+  InnoDB transactions  & Booking consistency      & Prevents race conditions around limited resources. \\
+  Docker               & Environment packaging    & Repeatable local and production deployment. \\
+  AWS RDS              & Managed DB deployment    & Backups, network isolation, and operational durability. \\
+  CloudWatch           & Logs and monitoring      & Centralised runtime visibility for production systems. \\
+  \bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================
+%  CHAPTER 9 – Conclusion
+% ============================================================
+\chapter{Conclusion}
+
+MediSlot shows how a backend system can handle a real healthcare scheduling problem — reliable API design, relational database modelling, and transactional consistency working together. The project covers user authentication, role-based authorisation, doctor management, schedule and slot generation, appointment booking, queue token generation, waitlist promotion, analytics, MySQL setup, and deployment.
+
+The thing that stuck most building this: backend correctness often comes down to what the database guarantees, not what the application code does. Checking slot availability in application code isn't enough. The slot row and queue counter both need to be locked inside a transaction, or race conditions will slip through exactly when you don't want them to.
+
+Anywhere limited appointment slots need to be booked reliably — clinics, diagnostic centres, hospitals, telemedicine platforms — this kind of backend foundation applies directly.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item The project currently has no frontend user interface.
+  \item Notifications through email or SMS are not implemented.
+  \item Payment integration is not implemented.
+  \item Redis caching is not yet added.
+  \item Advanced doctor leave management can be added in future iterations.
+  \item Real production deployment still requires cloud credentials and domain setup.
+\end{itemize}
+
+\section{Future Enhancements}
+
+\begin{itemize}
+  \item Add email/SMS notifications.
+  \item Add Redis caching for slot search.
+  \item Add payment gateway integration.
+  \item Add doctor leave and holiday calendar.
+  \item Add OpenAPI/Swagger documentation.
+  \item Add a frontend dashboard for patients, doctors, and admins.
+  \item Add load testing for concurrent booking scenarios.
+\end{itemize}
+
+\section{Learning Outcomes}
+
+The biggest takeaway from MediSlot is that backend projects get interesting when they model real operational rules. Authentication, CRUD, and routing are table stakes — the actual engineering shows up in the transaction boundary, the queue token design, the waitlist promotion flow, and the permission model. The project also makes a case for designing database structure and application behaviour together. Tables, constraints, indexes, and service functions that get designed in isolation tend to fight each other later.
+
+\section{Practical Significance}
+
+The same pattern reaches well beyond healthcare. Any system handing out scarce, time-bound resources runs into the same problems: salon bookings, visa appointment slots, interview scheduling, equipment reservations, training seats, service centre queues. The models change, the core idea doesn't — expose APIs, validate roles, model the resource carefully, and let the database handle consistency where it counts.
+
+\section{Future Scope}
+
+The additions that would make the biggest difference: notifications, Redis-backed slot search caching, doctor leave calendars, Swagger/OpenAPI docs, frontend dashboards, and load testing. Payment integration makes sense if the product moves toward paid consultations. A real production deployment would also need proper audit logs and stronger privacy controls — the current implementation keeps that surface intentionally small.
+
+% ============================================================
+%  CHAPTER 10 – References
+% ============================================================
+\chapter{References}
+
+\begin{enumerate}[leftmargin=*, label={[\arabic*]}]
+
+  \item Django Software Foundation. \textit{Django Documentation 5.2}. 2026.\\
+        Available at: \url{https://docs.djangoproject.com/en/5.2/}
+        [Accessed: 10 May 2026].
+
+  \item Django Software Foundation. ``Database transactions.'' \textit{Django
+        Documentation 5.2}. 2026.\\
+        Available at:
+        \url{https://docs.djangoproject.com/en/5.2/topics/db/transactions/}
+        [Accessed: 10 May 2026].
+
+  \item Django Software Foundation. ``QuerySet API reference:
+        \texttt{select\_for\_update()}.'' \textit{Django Documentation 5.2}.
+        2026.\\
+        Available at:
+        \url{https://docs.djangoproject.com/en/5.2/ref/models/querysets/#select-for-update}
+        [Accessed: 10 May 2026].
+
+  \item Django Software Foundation. ``Deployment checklist.'' \textit{Django
+        Documentation 5.2}. 2026.\\
+        Available at:
+        \url{https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/}
+        [Accessed: 10 May 2026].
+
+  \item Encode OSS Ltd. ``Authentication.'' \textit{Django REST Framework
+        Documentation}. 2026.\\
+        Available at:
+        \url{https://www.django-rest-framework.org/api-guide/authentication/}
+        [Accessed: 10 May 2026].
+
+  \item Oracle. ``InnoDB Locking Reads.'' \textit{MySQL Reference Manual}. 2026.\\
+        Available at:
+        \url{https://dev.mysql.com/doc/refman/9.7/en/innodb-locking-reads.html}
+        [Accessed: 10 May 2026].
+
+  \item Amazon Web Services. ``Determining who can connect to your Amazon RDS
+        DB instance.'' \textit{Amazon RDS Documentation}. 2026.\\
+        Available at:
+        \url{https://docs.aws.amazon.com/AmazonRDS/latest/gettingstartedguide/security-groups.html}
+        [Accessed: 10 May 2026].
+
+  \item Docker Inc. ``Compose file reference.'' \textit{Docker Docs}. 2026.\\
+        Available at: \url{https://docs.docker.com/compose/compose-file/}
+        [Accessed: 10 May 2026].
+
+  \item Docker Inc. ``Docker Compose.'' \textit{Docker Docs}. 2026.\\
+        Available at: \url{https://docs.docker.com/compose/}
+        [Accessed: 10 May 2026].
+
+\end{enumerate}
+
+\end{document}
