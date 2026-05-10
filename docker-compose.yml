@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: medislot_db
+      MYSQL_USER: medislot_user
+      MYSQL_PASSWORD: MedislotPass123!
+      MYSQL_ROOT_PASSWORD: root
+    ports:
+      - "3307:3306"
+    volumes:
+      - medislot_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings
+      DJANGO_SECRET_KEY: django-insecure-docker-local-change-before-production
+      DJANGO_DEBUG: "True"
+      DJANGO_ALLOWED_HOSTS: 127.0.0.1,localhost
+      DB_ENGINE: django.db.backends.mysql
+      DB_NAME: medislot_db
+      DB_USER: medislot_user
+      DB_PASSWORD: MedislotPass123!
+      DB_HOST: db
+      DB_PORT: 3306
+      RUN_MIGRATIONS: "true"
+      COLLECT_STATIC: "false"
+      TIME_ZONE: Asia/Kolkata
+    ports:
+      - "8000:8000"
+
+volumes:
+  medislot_mysql_data:
